@@ -1,0 +1,32 @@
+# Smart Waste Management System Configuration
+
+bin:
+  height_cm: 30.0           # Total bin height in cm
+  empty_distance_cm: 30.0   # Distance when empty
+  full_threshold_cm: 3.0    # Considered full at this distance
+
+thresholds:
+  empty: 0-20               # 0-20% fill
+  low: 21-40                # 21-40% fill
+  medium: 41-70             # 41-70% fill
+  high: 71-90               # 71-90% fill
+  full: 91-100              # 91-100% fill
+
+alert:
+  threshold_percent: 80     # Alert when fill >= 80%
+  cooldown_seconds: 60      # Don't repeat alerts within 60 seconds
+
+simulation:
+  reading_interval_seconds: 5   # New reading every 5 seconds
+  noise_percentage: 5           # Add 5% random noise to readings
+  empty_distance_max_cm: 30.0
+  full_distance_min_cm: 2.0
+
+dashboard:
+  refresh_rate_seconds: 2
+  max_history_points: 100
+
+logging:
+  csv_filename: "data/bin_log.csv"
+  alerts_filename: "data/alerts_log.csv"
+  reports_folder: "data/reports/"
